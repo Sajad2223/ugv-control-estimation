@@ -1,0 +1,17 @@
+{
+  "default_goal": [
+    3.0,
+    2.0,
+    0.0
+  ],
+  "obstacles": [
+    {
+      "x": 1.5,
+      "y": 0.5,
+      "r": 0.3
+    }
+  ],
+  "dt": 0.1,
+  "mpc_horizon": 20,
+  "mhe_horizon": 15
+}
