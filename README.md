@@ -60,6 +60,24 @@ captured for offline analysis.
      {"x": 1.0, "y": 0.0, "theta": 0.0}
      ```
 
+## Configuring the simulation stack (MPC / CBF / MHE)
+- **Controller timing and horizons (`ugv_config.py`)**
+  - `dt`: integration timestep for both the plant model and optimizers.
+  - `mpc_horizon`: number of steps in the MPC prediction window; increase for longer lookahead.
+  - `mhe_horizon`: number of steps used by the estimator; increase for more smoothing at the cost of compute.
+- **Control limits (`ugv_config.py`)** – `v_min/v_max` and `w_min/w_max` bound the forward velocity and yaw rate used by MPC.
+- **MPC tracking weights (`ugv_config.py`)** – adjust `w_pos`, `w_theta`, `w_v`, `w_w`, `w_dv`, `w_dw`, `w_terminal_pos`, and `w_terminal_theta` to trade off goal tracking versus control effort and smoothness.
+- **CBF safety (`ugv_config.py`)**
+  - `safety_margin`: expands each obstacle radius during optimization.
+  - `cbf_alpha`: aggressiveness of the discrete-time CBF constraint (higher pushes trajectories away faster).
+  - `w_slack`: penalty on barrier slack; raise to discourage barrier violations when feasible.
+- **Estimator noise models (`ugv_config.py`)** – tune `R_meas`, `Q_proc`, and `P_arrival` covariance matrices to match your sensor noise and expected process disturbances.
+- **Simulation noise injection (`ugv_config.py`)** – `meas_xy_std`, `meas_theta_std`, `proc_xy_std`, and `proc_theta_std` add noise to simulated measurements and dynamics so the MHE has realistic data.
+- **Goals and obstacles (`main.py`)**
+  - Edit the `goal_default` vector for the initial target.
+  - Adjust the `obstacles = [...]` list to match your environment; each `Obstacle` takes `x`, `y`, and `r` (meters).
+- **Runtime behavior (`main.py`)** – arrival tolerances (`goal_tol_pos`, `goal_tol_theta`) live in `ugv_config.py`. Once the goal is reached the loop holds zero commands until a new MQTT goal arrives.
+
 ## Running on hardware
 1. Ensure your platform-specific IO bindings in `hw_io.py` are configured
    (e.g., wheel encoder topics, motor command interfaces, sensor inputs).
