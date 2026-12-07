@@ -1,0 +1,5 @@
+numpy
+casadi
+paho-mqtt
+pyserial
+matplotlib
